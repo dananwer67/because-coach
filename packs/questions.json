@@ -373,6 +373,12 @@
               "label": "Thinks SQL runs clauses in the order they're written",
               "description": "Believes SELECT runs first because it is written first.",
               "follow_up": "SQL runs FROM, WHERE, GROUP BY, HAVING, then SELECT. Which clause has to run before COUNT(*) per customer exists?"
+            },
+            {
+              "id": "sql1_m4",
+              "label": "Thinks WHERE and HAVING do the same thing",
+              "description": "Believes HAVING is just another way of writing WHERE, and the two are interchangeable.",
+              "follow_up": "Try replacing HAVING with WHERE in query B. Does it still work? What's different about what each one is allowed to filter?"
             }
           ],
           "visualiser": {
