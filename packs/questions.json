@@ -1,0 +1,538 @@
+{
+  "version": 1,
+  "datasets": {
+    "shop": {
+      "description": "A small shop: 7 orders from 4 customers, plus a customers table. Dev has orders but is not in customers; Eva is a customer with no orders.",
+      "setup_sql": "CREATE TABLE orders (order_id INTEGER, customer TEXT, amount INTEGER);\nINSERT INTO orders VALUES (1,'Chen',45),(2,'Ali',30),(3,'Bina',120),(4,'Ali',80),(5,'Dev',150),(6,'Bina',60),(7,'Ali',90);\nCREATE TABLE customers (customer TEXT, city TEXT);\nINSERT INTO customers VALUES ('Ali','KL'),('Bina','Penang'),('Chen','KL'),('Eva','Johor');"
+    },
+    "school": {
+      "description": "4 students; Ben has no phone number (NULL).",
+      "setup_sql": "CREATE TABLE students (id INTEGER, name TEXT, phone TEXT);\nINSERT INTO students VALUES (1,'Aisha','012-345'),(2,'Ben',NULL),(3,'Chloe','013-777'),(4,'Dan','014-222');"
+    }
+  },
+  "packs": [
+    {
+      "id": "python",
+      "name": "Python basics",
+      "questions": [
+        {
+          "id": "py1",
+          "concept": "Lists and references",
+          "question": "What does this code print?",
+          "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+          "options": {
+            "A": "[1, 2, 3]",
+            "B": "[1, 2, 3, 4]",
+            "C": "An error",
+            "D": "[4]"
+          },
+          "correct_option": "B",
+          "correct_reasoning": "b = a does not copy the list. Both names refer to the same list object, so append changes that one object and a shows the change.",
+          "misconceptions": [
+            {
+              "id": "py1_m1",
+              "label": "Thinks b = a makes a copy",
+              "description": "Believes assigning a list to a new name creates a separate, independent copy.",
+              "follow_up": "If b = a made a copy, there would be two lists in memory. What do you think a is b prints? Try it."
+            },
+            {
+              "id": "py1_m2",
+              "label": "Thinks append returns a new list",
+              "description": "Believes append builds a new list instead of changing the existing one in place.",
+              "follow_up": "What does b.append(4) itself return? Try print(b.append(4)) and see."
+            },
+            {
+              "id": "py1_m3",
+              "label": "Treats lists like numbers",
+              "description": "Applies the behaviour of immutable types (x = 5; y = x; y += 1 leaves x alone) to lists.",
+              "follow_up": "y += 1 on a number makes a new number. Does b.append(4) make a new list, or change the one that already exists?"
+            }
+          ],
+          "visualiser": null
+        },
+        {
+          "id": "py2",
+          "concept": "range()",
+          "question": "What does this code print?",
+          "code": "for i in range(1, 5):\n    print(i, end=\" \")",
+          "options": {
+            "A": "1 2 3 4 5",
+            "B": "1 2 3 4",
+            "C": "0 1 2 3 4",
+            "D": "2 3 4 5"
+          },
+          "correct_option": "B",
+          "correct_reasoning": "range(start, stop) starts at start and stops before stop, so the stop value 5 is never included.",
+          "misconceptions": [
+            {
+              "id": "py2_m1",
+              "label": "Thinks the stop value is included",
+              "description": "Believes range(1, 5) includes 5.",
+              "follow_up": "What is len(range(1, 5))? Count the numbers it produces."
+            },
+            {
+              "id": "py2_m2",
+              "label": "Thinks range always starts at 0",
+              "description": "Ignores the start argument and assumes counting begins at 0.",
+              "follow_up": "range(1, 5) has two numbers inside the brackets. What job does the first one do?"
+            },
+            {
+              "id": "py2_m3",
+              "label": "Thinks range(a, b) gives b numbers",
+              "description": "Believes the second number is how many values are produced.",
+              "follow_up": "range(1, 5) and range(3, 5) have the same second number. Do they produce the same number of values?"
+            }
+          ],
+          "visualiser": null
+        },
+        {
+          "id": "py3",
+          "concept": "Division operators",
+          "question": "What does this code print?",
+          "code": "print(7 // 2, 7 / 2)",
+          "options": {
+            "A": "3 3.5",
+            "B": "3.5 3.5",
+            "C": "3 3",
+            "D": "4 3.5"
+          },
+          "correct_option": "A",
+          "correct_reasoning": "// is floor division and gives 3. In Python 3, / always gives a float, so 7 / 2 is 3.5.",
+          "misconceptions": [
+            {
+              "id": "py3_m1",
+              "label": "Thinks / between whole numbers gives a whole number",
+              "description": "Carries over integer-division behaviour from Java, C or Python 2.",
+              "follow_up": "In Python 3, does 6 / 2 give 3 or 3.0? What does that tell you about the type / always returns?"
+            },
+            {
+              "id": "py3_m2",
+              "label": "Thinks // rounds to the nearest whole number",
+              "description": "Believes // rounds rather than floors, so 7 // 2 would be 4.",
+              "follow_up": "What do you think -7 // 2 gives? Does // round, or always go down?"
+            },
+            {
+              "id": "py3_m3",
+              "label": "Thinks // and / do the same thing",
+              "description": "Doesn't see a difference between the two division operators.",
+              "follow_up": "If they were the same, why would Python have both? What is different about the result of each?"
+            }
+          ],
+          "visualiser": null
+        },
+        {
+          "id": "py4",
+          "concept": "print vs return",
+          "question": "What does this code print?",
+          "code": "def add(a, b):\n    print(a + b)\n\nresult = add(2, 3)\nprint(result)",
+          "options": {
+            "A": "5 then 5",
+            "B": "5 then None",
+            "C": "None only",
+            "D": "An error"
+          },
+          "correct_option": "B",
+          "correct_reasoning": "Calling add prints 5 to the screen, but the function has no return statement, so it gives back None. result is None, which is printed second.",
+          "misconceptions": [
+            {
+              "id": "py4_m1",
+              "label": "Thinks print sends the value back to the caller",
+              "description": "Treats print inside a function as if it were return.",
+              "follow_up": "When a function prints something, where does the value go: to the screen, or back into result?"
+            },
+            {
+              "id": "py4_m2",
+              "label": "Thinks a function without return causes an error",
+              "description": "Believes assigning the result of a function with no return is an error.",
+              "follow_up": "What value does Python give back automatically when a function reaches its end without a return?"
+            },
+            {
+              "id": "py4_m3",
+              "label": "Thinks the print inside the function doesn't run",
+              "description": "Believes assigning the call to a variable stops the function's print from happening.",
+              "follow_up": "When does the code inside add run: when it's defined, or each time it's called?"
+            }
+          ],
+          "visualiser": null
+        },
+        {
+          "id": "py5",
+          "concept": "Variable scope",
+          "question": "What does this code print?",
+          "code": "x = 10\n\ndef change():\n    x = 5\n\nchange()\nprint(x)",
+          "options": {
+            "A": "5",
+            "B": "10",
+            "C": "An error",
+            "D": "None"
+          },
+          "correct_option": "B",
+          "correct_reasoning": "x = 5 inside the function creates a new local variable that only exists while change runs. The global x is never touched, so it is still 10.",
+          "misconceptions": [
+            {
+              "id": "py5_m1",
+              "label": "Thinks assigning inside a function changes the outer variable",
+              "description": "Believes x = 5 inside change() updates the global x.",
+              "follow_up": "After change() finishes, does the x that was created inside it still exist anywhere?"
+            },
+            {
+              "id": "py5_m2",
+              "label": "Thinks reusing the name causes an error",
+              "description": "Believes creating a local variable with the same name as a global one is not allowed.",
+              "follow_up": "Is it an error to have two different variables with the same name in different places? Where does each one live?"
+            },
+            {
+              "id": "py5_m3",
+              "label": "Thinks the function's value updates x",
+              "description": "Believes calling change() somehow returns 5 into x.",
+              "follow_up": "Does change() return anything? And even if it did, is its result stored in x anywhere?"
+            }
+          ],
+          "visualiser": null
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "name": "Database concepts",
+      "questions": [
+        {
+          "id": "db1",
+          "concept": "Primary keys",
+          "question": "A table Enrolment(StudentID, CourseID, Grade) records which students take which courses. A student can take many courses and a course has many students. What is the best primary key?",
+          "code": null,
+          "options": {
+            "A": "StudentID",
+            "B": "CourseID",
+            "C": "(StudentID, CourseID) together",
+            "D": "Grade"
+          },
+          "correct_option": "C",
+          "correct_reasoning": "A primary key must be unique for every row. One student appears in many rows and one course appears in many rows, so neither works alone. The pair (StudentID, CourseID) appears only once, so a composite key is needed.",
+          "misconceptions": [
+            {
+              "id": "db1_m1",
+              "label": "Thinks a primary key must be a single column",
+              "description": "Doesn't know a primary key can be made of two or more columns together.",
+              "follow_up": "Can a primary key be made of two columns? If neither column is unique alone, could the pair of them be?"
+            },
+            {
+              "id": "db1_m2",
+              "label": "Thinks the ID column is automatically the key",
+              "description": "Picks StudentID because it is called an ID or comes first, without checking uniqueness.",
+              "follow_up": "Can the same StudentID appear in two rows of this table? What does that mean for using it as the key?"
+            },
+            {
+              "id": "db1_m3",
+              "label": "Doesn't know the key must be unique",
+              "description": "Thinks a primary key just describes what the row is about, rather than uniquely identifying each row.",
+              "follow_up": "What must be true about the values in a primary key across every row of the table?"
+            }
+          ],
+          "visualiser": null
+        },
+        {
+          "id": "db2",
+          "concept": "Foreign keys",
+          "question": "In Orders(OrderID, CustomerID, OrderDate), CustomerID refers to Customers(CustomerID). Which statement is true?",
+          "code": null,
+          "options": {
+            "A": "CustomerID must be unique in Orders",
+            "B": "CustomerID in Orders is a foreign key, and its values can repeat",
+            "C": "CustomerID is the primary key of Orders",
+            "D": "Orders can contain a CustomerID that doesn't exist in Customers"
+          },
+          "correct_option": "B",
+          "correct_reasoning": "A foreign key points to the primary key of another table. One customer can place many orders, so the same CustomerID can appear many times in Orders, but every value must match an existing customer (referential integrity).",
+          "misconceptions": [
+            {
+              "id": "db2_m1",
+              "label": "Thinks a foreign key must be unique",
+              "description": "Confuses the foreign key with a primary key and expects no repeats.",
+              "follow_up": "Can one customer place more than one order? How many rows in Orders would have that customer's ID?"
+            },
+            {
+              "id": "db2_m2",
+              "label": "Thinks the foreign key is the table's primary key",
+              "description": "Believes the column that links to another table also identifies rows in this table.",
+              "follow_up": "Which column identifies each order uniquely: CustomerID or OrderID?"
+            },
+            {
+              "id": "db2_m3",
+              "label": "Doesn't know about referential integrity",
+              "description": "Thinks a foreign key can hold values that don't exist in the parent table.",
+              "follow_up": "What would an order for customer 999 mean if there is no customer 999? What is the foreign key there to prevent?"
+            }
+          ],
+          "visualiser": null
+        },
+        {
+          "id": "db3",
+          "concept": "Normalisation",
+          "question": "A single table stores StudentID, StudentName, CourseID and CourseName. A student's name is repeated in every row for every course they take. What is the main problem this causes?",
+          "code": null,
+          "options": {
+            "A": "Reading the table is slower",
+            "B": "Changing a student's name means updating many rows, and missing one leaves the data inconsistent",
+            "C": "A primary key can't be defined",
+            "D": "The table has too many columns"
+          },
+          "correct_option": "B",
+          "correct_reasoning": "Repeating the same fact in many rows causes update anomalies: a change has to be made everywhere, and missing one row leaves contradictory data. Normalising into Students, Courses and Enrolment tables stores each fact once.",
+          "misconceptions": [
+            {
+              "id": "db3_m1",
+              "label": "Thinks normalisation is only about saving space or speed",
+              "description": "Sees repeated data as a storage or performance issue rather than a consistency issue.",
+              "follow_up": "If a student changes their name and you update only one of their rows, what does the table now say about that student?"
+            },
+            {
+              "id": "db3_m2",
+              "label": "Thinks normalisation removes all repeated values",
+              "description": "Believes a normalised design has no repeated values at all, including foreign keys.",
+              "follow_up": "After splitting into separate tables, does StudentID still appear many times in the Enrolment table? Is that a problem?"
+            },
+            {
+              "id": "db3_m3",
+              "label": "Thinks repetition stops a primary key existing",
+              "description": "Believes repeated names mean no primary key is possible.",
+              "follow_up": "Could (StudentID, CourseID) still identify each row uniquely, even with names repeated?"
+            }
+          ],
+          "visualiser": null
+        },
+        {
+          "id": "db4",
+          "concept": "Many-to-many relationships",
+          "question": "A student can join many clubs, and a club has many students. How should this be stored in a relational database?",
+          "code": null,
+          "options": {
+            "A": "Add a ClubID column to Students",
+            "B": "Add a StudentID column to Clubs",
+            "C": "Create a link table Membership(StudentID, ClubID)",
+            "D": "Store a comma-separated list of ClubIDs in Students"
+          },
+          "correct_option": "C",
+          "correct_reasoning": "A single foreign key column can hold only one value per row, so it can only model one-to-many. A many-to-many relationship needs a link table where each row records one student-club pair.",
+          "misconceptions": [
+            {
+              "id": "db4_m1",
+              "label": "Thinks one foreign key handles many-to-many",
+              "description": "Believes putting a foreign key on one side is enough for a many-to-many relationship.",
+              "follow_up": "If Students has one ClubID column, how would you record a student who is in three clubs?"
+            },
+            {
+              "id": "db4_m2",
+              "label": "Thinks a list in one cell is fine",
+              "description": "Stores several values in one column, breaking first normal form.",
+              "follow_up": "If club IDs are stored as '3,7,12', how would you write a query to find every student in club 7?"
+            },
+            {
+              "id": "db4_m3",
+              "label": "Thinks a link table duplicates data",
+              "description": "Sees the link table as unnecessary repetition.",
+              "follow_up": "What does one row of Membership represent? Does it repeat any student or club names?"
+            }
+          ],
+          "visualiser": null
+        }
+      ]
+    },
+    {
+      "id": "sql",
+      "name": "SQL queries",
+      "questions": [
+        {
+          "id": "sql1",
+          "concept": "WHERE vs HAVING",
+          "question": "Using the orders table, which query finds the customers who placed more than 2 orders?",
+          "code": null,
+          "options": {
+            "A": "SELECT customer FROM orders WHERE COUNT(*) > 2 GROUP BY customer;",
+            "B": "SELECT customer FROM orders GROUP BY customer HAVING COUNT(*) > 2;",
+            "C": "SELECT customer FROM orders WHERE customer > 2;",
+            "D": "SELECT customer, COUNT(*) FROM orders HAVING COUNT(*) > 2;"
+          },
+          "correct_option": "B",
+          "correct_reasoning": "WHERE filters individual rows before any grouping, so it can't use COUNT. GROUP BY forms one group per customer, and HAVING then filters those groups by their count.",
+          "misconceptions": [
+            {
+              "id": "sql1_m1",
+              "label": "Thinks WHERE can filter on aggregates",
+              "description": "Believes WHERE can use COUNT, SUM and other aggregates.",
+              "follow_up": "When WHERE runs, have the rows been grouped yet? So what would COUNT(*) be counting at that point?"
+            },
+            {
+              "id": "sql1_m2",
+              "label": "Thinks HAVING groups the rows by itself",
+              "description": "Uses HAVING without GROUP BY, expecting it to form groups.",
+              "follow_up": "Without GROUP BY, how many groups does the whole table form?"
+            },
+            {
+              "id": "sql1_m3",
+              "label": "Thinks SQL runs clauses in the order they're written",
+              "description": "Believes SELECT runs first because it is written first.",
+              "follow_up": "SQL runs FROM, WHERE, GROUP BY, HAVING, then SELECT. Which clause has to run before COUNT(*) per customer exists?"
+            }
+          ],
+          "visualiser": {
+            "dataset": "shop",
+            "query": "SELECT customer FROM orders GROUP BY customer HAVING COUNT(*) > 2"
+          }
+        },
+        {
+          "id": "sql2",
+          "concept": "COUNT and NULL",
+          "question": "Using the students table (Ben has no phone number, stored as NULL), what does this query return?",
+          "code": "SELECT COUNT(*), COUNT(phone) FROM students;",
+          "options": {
+            "A": "4, 4",
+            "B": "4, 3",
+            "C": "3, 3",
+            "D": "3, 4"
+          },
+          "correct_option": "B",
+          "correct_reasoning": "COUNT(*) counts rows, so it gives 4. COUNT(phone) counts only non-NULL values in that column, so Ben's NULL is skipped and it gives 3.",
+          "misconceptions": [
+            {
+              "id": "sql2_m1",
+              "label": "Thinks COUNT(column) counts every row",
+              "description": "Believes COUNT(phone) includes rows where phone is NULL.",
+              "follow_up": "Is NULL a value that can be counted, or the absence of a value?"
+            },
+            {
+              "id": "sql2_m2",
+              "label": "Thinks COUNT(*) skips rows with NULLs",
+              "description": "Believes a NULL in any column removes the row from COUNT(*).",
+              "follow_up": "COUNT(*) counts rows. Does Ben's row stop existing because one of its columns is NULL?"
+            },
+            {
+              "id": "sql2_m3",
+              "label": "Thinks NULL is the same as 0 or empty text",
+              "description": "Treats NULL as a normal value like 0 or ''.",
+              "follow_up": "If Ben's phone were '' (empty text) instead of NULL, would COUNT(phone) count it?"
+            }
+          ],
+          "visualiser": {
+            "dataset": "school",
+            "query": "SELECT COUNT(*), COUNT(phone) FROM students"
+          }
+        },
+        {
+          "id": "sql3",
+          "concept": "INNER JOIN",
+          "question": "Eva is in the customers table but has no orders. Does Eva appear in the result of this query?",
+          "code": "SELECT c.customer, o.order_id\nFROM customers c\nINNER JOIN orders o ON c.customer = o.customer;",
+          "options": {
+            "A": "Yes, with order_id shown as NULL",
+            "B": "No",
+            "C": "Yes, with order_id shown as 0",
+            "D": "No, the query gives an error because Eva has no orders"
+          },
+          "correct_option": "B",
+          "correct_reasoning": "An INNER JOIN keeps only rows that have a match in both tables. Eva has no matching order, so she is left out. (Dev is also left out: he has orders but isn't in customers.) A LEFT JOIN would keep Eva with a NULL order_id.",
+          "misconceptions": [
+            {
+              "id": "sql3_m1",
+              "label": "Thinks INNER JOIN keeps unmatched rows",
+              "description": "Confuses INNER JOIN with LEFT JOIN.",
+              "follow_up": "Which join type keeps rows from the left table even when there is no match? Is that what INNER does?"
+            },
+            {
+              "id": "sql3_m2",
+              "label": "Thinks a missing match causes an error",
+              "description": "Believes the query fails when some rows have no match.",
+              "follow_up": "Is it normal in real data for some customers to have no orders? What should a query sensibly do with them?"
+            },
+            {
+              "id": "sql3_m3",
+              "label": "Thinks a missing match shows as 0",
+              "description": "Treats 'no matching row' as the value 0.",
+              "follow_up": "If a customer has no order, is there an order with ID 0, or no order at all? How does SQL show 'nothing here'?"
+            }
+          ],
+          "visualiser": {
+            "dataset": "shop",
+            "query": "SELECT c.customer, o.order_id FROM customers c INNER JOIN orders o ON c.customer = o.customer"
+          }
+        },
+        {
+          "id": "sql4",
+          "concept": "GROUP BY",
+          "question": "The orders table has 7 rows from 4 different customers. How many rows does this query return?",
+          "code": "SELECT customer, SUM(amount)\nFROM orders\nGROUP BY customer;",
+          "options": {
+            "A": "7",
+            "B": "4",
+            "C": "1",
+            "D": "3"
+          },
+          "correct_option": "B",
+          "correct_reasoning": "GROUP BY collapses all rows with the same customer into one group, giving one row per distinct customer (4). SUM then adds the amounts inside each group.",
+          "misconceptions": [
+            {
+              "id": "sql4_m1",
+              "label": "Thinks GROUP BY just sorts or arranges the rows",
+              "description": "Believes GROUP BY keeps every row and only puts them next to each other.",
+              "follow_up": "After GROUP BY customer, how many rows can there be for Ali?"
+            },
+            {
+              "id": "sql4_m2",
+              "label": "Thinks SUM always totals the whole table",
+              "description": "Believes an aggregate always gives a single row for the whole table, even with GROUP BY.",
+              "follow_up": "With GROUP BY, does SUM add up the whole table, or each group separately?"
+            },
+            {
+              "id": "sql4_m3",
+              "label": "Thinks GROUP BY ignores customers with only one row",
+              "description": "Believes a group needs at least two rows to appear.",
+              "follow_up": "Chen has only one order. Is one row still a group?"
+            }
+          ],
+          "visualiser": {
+            "dataset": "shop",
+            "query": "SELECT customer, SUM(amount) FROM orders GROUP BY customer"
+          }
+        },
+        {
+          "id": "sql5",
+          "concept": "ORDER BY and LIMIT",
+          "question": "Which customer does this query return?",
+          "code": "SELECT customer, SUM(amount) AS total\nFROM orders\nGROUP BY customer\nORDER BY total DESC\nLIMIT 1;",
+          "options": {
+            "A": "Ali",
+            "B": "Bina",
+            "C": "Dev",
+            "D": "Chen"
+          },
+          "correct_option": "A",
+          "correct_reasoning": "Amounts are first summed per customer (Ali 200, Bina 180, Dev 150, Chen 45). ORDER BY total DESC puts the largest total first, and LIMIT 1 then keeps only that row: Ali.",
+          "misconceptions": [
+            {
+              "id": "sql5_m1",
+              "label": "Thinks LIMIT runs before ORDER BY",
+              "description": "Believes LIMIT 1 takes the first row of the table before sorting.",
+              "follow_up": "Which runs first, ORDER BY or LIMIT? What would the query return if you removed LIMIT 1?"
+            },
+            {
+              "id": "sql5_m2",
+              "label": "Thinks ORDER BY sorts individual orders",
+              "description": "Believes the sort uses single order amounts rather than each customer's total.",
+              "follow_up": "After GROUP BY, how many rows does Ali have, and what does total hold for that row?"
+            },
+            {
+              "id": "sql5_m3",
+              "label": "Thinks DESC puts the smallest first",
+              "description": "Mixes up DESC (largest first) and ASC (smallest first).",
+              "follow_up": "Does DESC put the largest value first or the smallest?"
+            }
+          ],
+          "visualiser": {
+            "dataset": "shop",
+            "query": "SELECT customer, SUM(amount) AS total FROM orders GROUP BY customer ORDER BY total DESC LIMIT 1"
+          }
+        }
+      ]
+    }
+  ]
+}
