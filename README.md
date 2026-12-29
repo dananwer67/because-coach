@@ -4,6 +4,8 @@ An AI reasoning coach for beginners learning **Python, database design and SQL**
 
 Built for the **ConstructEd 2026** hackathon.
 
+**▶ Try it live: https://because-coach-3k3ewfvw2kqhhjgv5rphgd.streamlit.app/**
+
 ## Run it locally
 
 ```bash
