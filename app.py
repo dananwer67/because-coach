@@ -178,7 +178,7 @@ st.title("Because")
 st.caption("Pick an answer, then tell us **why**. We check your reasoning, not just your answer.")
 
 st.subheader(question["concept"])
-st.write(question["question"])
+st.write(md(question["question"]))
 if question.get("code"):
     st.code(question["code"], language=CODE_LANGUAGE.get(topic["id"], "text"))
 
@@ -194,7 +194,7 @@ with st.form(key=f"form_{question['id']}"):
         "Your answer",
         letters,
         index=None,
-        format_func=lambda letter: f"{letter}.  {question['options'][letter]}",
+        format_func=lambda letter: f"{letter}.  {md(question['options'][letter])}",
     )
     reason = st.text_area(
         "Because…",
@@ -232,20 +232,20 @@ if result:
     col2.metric("Your reasoning", "Sound" if result["reasoning_sound"] else "Has a gap")
 
     if result["misconception_label"]:
-        st.markdown(f"**What your reasoning shows:** {result['misconception_label']}")
+        st.markdown(f"**What your reasoning shows:** {md(result['misconception_label'])}")
         if result["evidence"]:
-            st.markdown(f"> *\"{result['evidence']}\"*")
+            st.markdown(f"> *\"{md(result['evidence'])}\"*")
 
-    st.write(result["feedback"])
+    st.write(md(result["feedback"]))
 
     if result["follow_up"]:
-        st.info(f"🤔 **Think about this:** {result['follow_up']}")
+        st.info(f"🤔 **Think about this:** {md(result['follow_up'])}")
         st.caption("Have another go: change your answer or your reason above and check again.")
 
     if not result["reasoning_sound"] or not result["answer_correct"]:
         with st.expander("I'm stuck: show the explanation"):
             st.markdown(f"**Answer:** {question['correct_option']}")
-            st.write(question["correct_reasoning"])
+            st.write(md(question["correct_reasoning"]))
 
     # ---------- watch SQL run (only after an attempt, so it can't be used to find the answer) ----------
     if question.get("visualiser"):
