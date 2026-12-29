@@ -40,13 +40,59 @@ def styled(step):
     return table
 
 
+BOX_ICON = {"understood": "✅", "right_answer_wrong_reason": "⚠️", "slip": "🔧", "misconception": "❌"}
+
+
+def show_progress(box):
+    """Fill the sidebar progress panel. Called at the END of the script, after any new attempt is saved."""
+    attempts = st.session_state.attempts
+    with box:
+        st.divider()
+        st.header("Your progress")
+        if not attempts:
+            st.caption("Answer a question to start tracking which concepts are solid and which are shaky.")
+            return
+        latest = {}  # concept -> its most recent attempt
+        for attempt in attempts:
+            latest[attempt["concept"]] = attempt
+        solid = [c for c, r in latest.items() if r["box"] == "understood"]
+        shaky = [c for c, r in latest.items() if r["box"] != "understood"]
+        lucky = sum(1 for r in attempts if r["box"] == "right_answer_wrong_reason")
+
+        col1, col2 = st.columns(2)
+        col1.metric("Attempts", len(attempts))
+        col2.metric("Solid", f"{len(solid)}/{len(latest)}")
+        if lucky:
+            st.caption(f"⚠️ Right answer, wrong reason: {lucky} time(s). Marks alone wouldn't have shown this.")
+
+        if shaky:
+            st.markdown("**Shaky concepts**")
+            for concept in shaky:
+                r = latest[concept]
+                label = f": {r['misconception_label']}" if r["misconception_label"] else ""
+                st.markdown(f"{BOX_ICON[r['box']]} **{concept}**{md(label)}")
+        if solid:
+            st.markdown("**Solid**")
+            st.markdown("  \n".join(f"✅ {c}" for c in solid))
+
+        seen = []
+        for r in attempts:
+            if r["misconception_label"] and r["misconception_label"] not in seen:
+                seen.append(r["misconception_label"])
+        if seen:
+            with st.expander(f"Misconceptions spotted ({len(seen)})"):
+                for label in seen:
+                    st.markdown(f"- {md(label)}")
+
+
 def md(text):
     """Escape * and _ so Markdown doesn't turn COUNT(*) into italics."""
     return text.replace("*", "\\*").replace("_", "\\_")
 
 
-def show_steps(setup_sql, query, key):
-    """Run a query stage by stage and let the student step through it."""
+def show_steps(setup_sql, query, key, start_clause=None):
+    """Run a query stage by stage and let the student step through it.
+    start_clause opens the slider at a particular step (e.g. "HAVING")."""
     try:
         steps = build_steps(setup_sql, query)
     except VisualiserError as e:
@@ -56,7 +102,8 @@ def show_steps(setup_sql, query, key):
     st.markdown(f"**Written as:** {' → '.join(written_order(query))}  \n**Runs as:** {' → '.join(run_order)}")
 
     labels = [f"{i}. {s.clause}" for i, s in enumerate(steps, start=1)]
-    chosen = st.select_slider("Step", options=labels, value=labels[0], key=f"slider_{key}")
+    start = next((label for label, s in zip(labels, steps) if s.clause == start_clause), labels[0])
+    chosen = st.select_slider("Step", options=labels, value=start, key=f"slider_{key}")
     step = steps[labels.index(chosen)]
 
     st.markdown(f"#### Step {labels.index(chosen) + 1} of {len(steps)}: {step.title}")
@@ -105,7 +152,7 @@ with st.sidebar:
         topic["questions"],
         format_func=lambda q: f"{q['concept']}",
     )
-    st.caption(f"Attempts this session: {len(st.session_state.attempts)}")
+    progress_box = st.container()  # filled in by show_progress() at the end of the script
 
 
 # ---------- SQL playground ----------
@@ -122,6 +169,7 @@ if mode == "SQL playground":
     query = st.text_area("Your query", value=default, height=170, key=f"playground_{dataset_name}")
     if st.button("Run step by step", type="primary") or query:
         show_steps(dataset["setup_sql"], query, key=f"playground_{dataset_name}")
+    show_progress(progress_box)
     st.stop()
 
 
@@ -166,6 +214,7 @@ if submitted:
                 result = check_attempt(get_client(), model, question, chosen, reason.strip())
             except AllModelsFailed:
                 st.error("The AI service is very busy right now. Please try again in a minute.")
+                show_progress(progress_box)
                 st.stop()
         result["chosen"] = chosen
         result["reason"] = reason.strip()
@@ -203,12 +252,25 @@ if result:
         st.divider()
         st.subheader("▶ Watch it run step by step")
         dataset = pack["datasets"][question["visualiser"]["dataset"]]
+
+        # If we diagnosed a known misconception, open the visualiser at the step that disproves it.
+        misconception = next((m for m in question["misconceptions"] if m["id"] == result["misconception_id"]), None)
+        focus = misconception.get("visualise") if misconception else None
+        if focus:
+            st.info(f"👉 **This is the step that shows why:** {md(focus['why'])}")
+
+        attempt_key = f"{question['id']}_{len(st.session_state.attempts)}"  # fresh widgets after each new attempt
         options_are_queries = all(text.strip().upper().startswith("SELECT") for text in question["options"].values())
         if options_are_queries:
-            pick = st.radio("Which query?", list(question["options"].keys()), horizontal=True,
-                            index=list(question["options"].keys()).index(result["chosen"]),
-                            format_func=lambda letter: f"Option {letter}", key=f"pick_{question['id']}")
+            letters = list(question["options"].keys())
+            default = focus.get("option", result["chosen"]) if focus else result["chosen"]
+            pick = st.radio("Which query?", letters, horizontal=True, index=letters.index(default),
+                            format_func=lambda letter: f"Option {letter}", key=f"pick_{attempt_key}")
             query_to_show = question["options"][pick]
+            start_clause = focus["step"] if focus and pick == default else None
         else:
             query_to_show = question["visualiser"]["query"]
-        show_steps(dataset["setup_sql"], query_to_show, key=question["id"])
+            start_clause = focus["step"] if focus else None
+        show_steps(dataset["setup_sql"], query_to_show, key=attempt_key, start_clause=start_clause)
+
+show_progress(progress_box)
