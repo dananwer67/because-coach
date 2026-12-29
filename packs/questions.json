@@ -227,6 +227,12 @@
               "label": "Doesn't know the key must be unique",
               "description": "Thinks a primary key just describes what the row is about, rather than uniquely identifying each row.",
               "follow_up": "What must be true about the values in a primary key across every row of the table?"
+            },
+            {
+              "id": "db1_m4",
+              "label": "Thinks a primary key must always have two columns",
+              "description": "Believes every primary key is made of two columns, rather than choosing columns that make each row unique.",
+              "follow_up": "In a Students table, could StudentID on its own be a primary key? What decides how many columns a key needs?"
             }
           ],
           "visualiser": null
@@ -360,25 +366,45 @@
               "id": "sql1_m1",
               "label": "Thinks WHERE can filter on aggregates",
               "description": "Believes WHERE can use COUNT, SUM and other aggregates.",
-              "follow_up": "When WHERE runs, have the rows been grouped yet? So what would COUNT(*) be counting at that point?"
+              "follow_up": "When WHERE runs, have the rows been grouped yet? So what would COUNT(*) be counting at that point?",
+              "visualise": {
+                "step": "HAVING",
+                "why": "Counting only happens after GROUP BY. Watch HAVING filter the groups once each COUNT(*) exists.",
+                "option": "B"
+              }
             },
             {
               "id": "sql1_m2",
               "label": "Thinks HAVING groups the rows by itself",
               "description": "Uses HAVING without GROUP BY, expecting it to form groups.",
-              "follow_up": "Without GROUP BY, how many groups does the whole table form?"
+              "follow_up": "Without GROUP BY, how many groups does the whole table form?",
+              "visualise": {
+                "step": "HAVING",
+                "why": "Without GROUP BY, HAVING sees the whole table as ONE group. Watch what it does.",
+                "option": "D"
+              }
             },
             {
               "id": "sql1_m3",
               "label": "Thinks SQL runs clauses in the order they're written",
               "description": "Believes SELECT runs first because it is written first.",
-              "follow_up": "SQL runs FROM, WHERE, GROUP BY, HAVING, then SELECT. Which clause has to run before COUNT(*) per customer exists?"
+              "follow_up": "SQL runs FROM, WHERE, GROUP BY, HAVING, then SELECT. Which clause has to run before COUNT(*) per customer exists?",
+              "visualise": {
+                "step": "FROM",
+                "why": "Compare 'Written as' with 'Runs as', then step through to see SELECT happen last.",
+                "option": "B"
+              }
             },
             {
               "id": "sql1_m4",
               "label": "Thinks WHERE and HAVING do the same thing",
               "description": "Believes HAVING is just another way of writing WHERE, and the two are interchangeable.",
-              "follow_up": "Try replacing HAVING with WHERE in query B. Does it still work? What's different about what each one is allowed to filter?"
+              "follow_up": "Try replacing HAVING with WHERE in query B. Does it still work? What's different about what each one is allowed to filter?",
+              "visualise": {
+                "step": "WHERE",
+                "why": "See what happens when the same condition is put in WHERE instead of HAVING.",
+                "option": "A"
+              }
             }
           ],
           "visualiser": {
@@ -404,19 +430,31 @@
               "id": "sql2_m1",
               "label": "Thinks COUNT(column) counts every row",
               "description": "Believes COUNT(phone) includes rows where phone is NULL.",
-              "follow_up": "Is NULL a value that can be counted, or the absence of a value?"
+              "follow_up": "Is NULL a value that can be counted, or the absence of a value?",
+              "visualise": {
+                "step": "FROM",
+                "why": "Look at Ben's phone in the starting table, then step to SELECT and compare the two counts."
+              }
             },
             {
               "id": "sql2_m2",
               "label": "Thinks COUNT(*) skips rows with NULLs",
               "description": "Believes a NULL in any column removes the row from COUNT(*).",
-              "follow_up": "COUNT(*) counts rows. Does Ben's row stop existing because one of its columns is NULL?"
+              "follow_up": "COUNT(*) counts rows. Does Ben's row stop existing because one of its columns is NULL?",
+              "visualise": {
+                "step": "FROM",
+                "why": "Count the rows in the starting table. Is Ben's row still there?"
+              }
             },
             {
               "id": "sql2_m3",
               "label": "Thinks NULL is the same as 0 or empty text",
               "description": "Treats NULL as a normal value like 0 or ''.",
-              "follow_up": "If Ben's phone were '' (empty text) instead of NULL, would COUNT(phone) count it?"
+              "follow_up": "If Ben's phone were '' (empty text) instead of NULL, would COUNT(phone) count it?",
+              "visualise": {
+                "step": "FROM",
+                "why": "Ben's phone is an empty cell (NULL), not 0 or ''. Step to SELECT to see how COUNT treats it."
+              }
             }
           ],
           "visualiser": {
@@ -442,19 +480,31 @@
               "id": "sql3_m1",
               "label": "Thinks INNER JOIN keeps unmatched rows",
               "description": "Confuses INNER JOIN with LEFT JOIN.",
-              "follow_up": "Which join type keeps rows from the left table even when there is no match? Is that what INNER does?"
+              "follow_up": "Which join type keeps rows from the left table even when there is no match? Is that what INNER does?",
+              "visualise": {
+                "step": "FROM",
+                "why": "Look for Eva in the combined table. An INNER JOIN only keeps rows that match."
+              }
             },
             {
               "id": "sql3_m2",
               "label": "Thinks a missing match causes an error",
               "description": "Believes the query fails when some rows have no match.",
-              "follow_up": "Is it normal in real data for some customers to have no orders? What should a query sensibly do with them?"
+              "follow_up": "Is it normal in real data for some customers to have no orders? What should a query sensibly do with them?",
+              "visualise": {
+                "step": "FROM",
+                "why": "The query runs fine. Look at the combined table to see what happened to Eva."
+              }
             },
             {
               "id": "sql3_m3",
               "label": "Thinks a missing match shows as 0",
               "description": "Treats 'no matching row' as the value 0.",
-              "follow_up": "If a customer has no order, is there an order with ID 0, or no order at all? How does SQL show 'nothing here'?"
+              "follow_up": "If a customer has no order, is there an order with ID 0, or no order at all? How does SQL show 'nothing here'?",
+              "visualise": {
+                "step": "FROM",
+                "why": "Look for an order_id of 0 in the combined table. Is Eva there at all?"
+              }
             }
           ],
           "visualiser": {
@@ -480,19 +530,31 @@
               "id": "sql4_m1",
               "label": "Thinks GROUP BY just sorts or arranges the rows",
               "description": "Believes GROUP BY keeps every row and only puts them next to each other.",
-              "follow_up": "After GROUP BY customer, how many rows can there be for Ali?"
+              "follow_up": "After GROUP BY customer, how many rows can there be for Ali?",
+              "visualise": {
+                "step": "SELECT",
+                "why": "Step from GROUP BY to SELECT and count how many rows Ali ends up with."
+              }
             },
             {
               "id": "sql4_m2",
               "label": "Thinks SUM always totals the whole table",
               "description": "Believes an aggregate always gives a single row for the whole table, even with GROUP BY.",
-              "follow_up": "With GROUP BY, does SUM add up the whole table, or each group separately?"
+              "follow_up": "With GROUP BY, does SUM add up the whole table, or each group separately?",
+              "visualise": {
+                "step": "SELECT",
+                "why": "Look at SUM(amount) in the result: is it one total, or one per customer?"
+              }
             },
             {
               "id": "sql4_m3",
               "label": "Thinks GROUP BY ignores customers with only one row",
               "description": "Believes a group needs at least two rows to appear.",
-              "follow_up": "Chen has only one order. Is one row still a group?"
+              "follow_up": "Chen has only one order. Is one row still a group?",
+              "visualise": {
+                "step": "GROUP BY",
+                "why": "Find Chen in the grouped table. A single row is still a group."
+              }
             }
           ],
           "visualiser": {
@@ -518,19 +580,31 @@
               "id": "sql5_m1",
               "label": "Thinks LIMIT runs before ORDER BY",
               "description": "Believes LIMIT 1 takes the first row of the table before sorting.",
-              "follow_up": "Which runs first, ORDER BY or LIMIT? What would the query return if you removed LIMIT 1?"
+              "follow_up": "Which runs first, ORDER BY or LIMIT? What would the query return if you removed LIMIT 1?",
+              "visualise": {
+                "step": "ORDER BY",
+                "why": "Watch ORDER BY sort the totals first. LIMIT only runs after that."
+              }
             },
             {
               "id": "sql5_m2",
               "label": "Thinks ORDER BY sorts individual orders",
               "description": "Believes the sort uses single order amounts rather than each customer's total.",
-              "follow_up": "After GROUP BY, how many rows does Ali have, and what does total hold for that row?"
+              "follow_up": "After GROUP BY, how many rows does Ali have, and what does total hold for that row?",
+              "visualise": {
+                "step": "SELECT",
+                "why": "Look at what total holds after GROUP BY: one sum per customer, not single orders."
+              }
             },
             {
               "id": "sql5_m3",
               "label": "Thinks DESC puts the smallest first",
               "description": "Mixes up DESC (largest first) and ASC (smallest first).",
-              "follow_up": "Does DESC put the largest value first or the smallest?"
+              "follow_up": "Does DESC put the largest value first or the smallest?",
+              "visualise": {
+                "step": "ORDER BY",
+                "why": "Watch which total comes first after ORDER BY total DESC."
+              }
             }
           ],
           "visualiser": {

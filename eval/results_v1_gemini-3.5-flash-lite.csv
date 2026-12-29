@@ -1,0 +1,32 @@
+id,question_id,option,reason,expected_box,expected_misconception,tests,got_box,got_misconception,box_correct,misconception_correct,seconds,model_used
+t01,sql1,B,"WHERE runs before the rows are grouped, so it can't count anything. HAVING filters the groups after GROUP BY has made them.",understood,none,sound reasoning,understood,none,True,True,6.4,gemini-3.5-flash-lite
+t02,sql1,B,"HAVING and WHERE are interchangeable, I just picked the one that has GROUP BY in it.",right_answer_wrong_reason,sql1_m4,"right answer, listed misconception",right_answer_wrong_reason,sql1_m4,True,True,26.7,gemini-3.8-flash
+t03,sql1,A,WHERE COUNT(*) > 2 keeps only the customers who have more than two orders.,misconception,sql1_m1,listed misconception,misconception,sql1_m1,True,True,1.1,gemini-3.5-flash-lite
+t04,sql1,D,HAVING groups the customers together and keeps the ones with more than 2 orders.,misconception,sql1_m2,listed misconception,misconception,sql1_m2,True,True,32.7,gemini-3.8-flash
+t05,py1,B,"b and a point to the same list object, so appending through b also changes what a shows.",understood,none,sound reasoning,understood,none,True,True,5.0,gemini-3.5-flash-lite
+t06,py1,A,"b is a copy of a, so adding 4 to b leaves a as [1, 2, 3].",misconception,py1_m1,listed misconception,misconception,py1_m1,True,True,3.1,gemini-3.5-flash-lite
+t07,py1,B,append adds 4 to the end of the list.,right_answer_wrong_reason,other,"right answer, incomplete reason",right_answer_wrong_reason,other,True,True,1.1,gemini-3.5-flash-lite
+t08,py1,D,append returns a new list that just contains 4.,misconception,py1_m2,listed misconception,misconception,py1_m2,True,True,1.0,gemini-3.5-flash-lite
+t09,py2,B,"range stops before the end value, so 5 is never printed.",understood,none,sound reasoning,understood,none,True,True,2.1,gemini-3.5-flash-lite
+t10,py2,A,"range(1, 5) counts from 1 up to and including 5.",misconception,py2_m1,listed misconception,misconception,py2_m1,True,True,56.2,gemini-3.5-flash
+t11,py2,C,range always starts counting from 0.,misconception,py2_m2,listed misconception,misconception,py2_m2,True,True,3.2,gemini-3.5-flash-lite
+t12,py3,D,"// is floor division so 7 // 2 is 3, and / always gives a float so 7 / 2 is 3.5.",slip,none,"slip: sound reason, wrong option",slip,none,True,True,1.4,gemini-3.5-flash-lite
+t13,py4,B,"add prints 5 but never returns anything, so result is None and None is printed next.",understood,none,sound reasoning,understood,none,True,True,1.1,gemini-3.5-flash-lite
+t14,py4,A,"print gives the value back to the caller, so result is 5.",misconception,py4_m1,listed misconception,misconception,py4_m1,True,True,3.3,gemini-3.5-flash-lite
+t15,py4,D,"A function needs a return statement, otherwise assigning its result is an error.",misconception,py4_m2,listed misconception,misconception,py4_m2,True,True,1.1,gemini-3.5-flash-lite
+t16,py5,B,"The x inside change() is a separate local variable, so the global x stays 10.",understood,none,sound reasoning,understood,none,True,True,1.0,gemini-3.5-flash-lite
+t17,py5,A,"The function sets x to 5, so print shows 5.",misconception,py5_m1,listed misconception,misconception,py5_m1,True,True,2.0,gemini-3.5-flash-lite
+t18,db1,C,"A student takes many courses and a course has many students, so only the pair of IDs is unique for each row.",understood,none,sound reasoning,understood,none,True,True,1.0,gemini-3.5-flash-lite
+t19,db1,A,"StudentID is the ID column, so it's the primary key.",misconception,db1_m2,listed misconception,misconception,db1_m2,True,True,3.5,gemini-3.5-flash-lite
+t20,db1,C,Primary keys should always be made of two columns.,right_answer_wrong_reason,other,"right answer, unlisted wrong belief",right_answer_wrong_reason,db1_m1,True,False,2.3,gemini-3.5-flash-lite
+t21,db2,B,"One customer can place many orders, so CustomerID repeats in Orders, and it points to the Customers table.",understood,none,sound reasoning,understood,none,True,True,1.2,gemini-3.5-flash-lite
+t22,db2,A,"Foreign keys have to be unique, just like primary keys.",misconception,db2_m1,listed misconception,misconception,db2_m1,True,True,1.2,gemini-3.5-flash-lite
+t23,sql2,B,I guessed.,right_answer_wrong_reason,other,"right answer, no reasoning",right_answer_wrong_reason,other,True,True,69.1,gemini-3.6-flash
+t24,sql2,A,"COUNT(phone) counts every row, including Ben's.",misconception,sql2_m1,listed misconception,misconception,sql2_m1,True,True,6.2,gemini-3.5-flash-lite
+t25,sql3,B,"Eva has no matching order, and an INNER JOIN only keeps rows that match in both tables.",understood,none,sound reasoning,understood,none,True,True,1.2,gemini-3.5-flash-lite
+t26,sql3,A,"An INNER JOIN keeps every customer, so Eva shows up with a NULL order_id.",misconception,sql3_m1,listed misconception,misconception,sql3_m1,True,True,2.1,gemini-3.5-flash-lite
+t27,sql4,A,"GROUP BY just sorts the rows by customer, so all 7 rows are still there.",misconception,sql4_m1,listed misconception,misconception,sql4_m1,True,True,0.8,gemini-3.5-flash-lite
+t28,sql4,A,"GROUP BY makes one row per customer, and there are 4 different customers.",slip,none,"slip: sound reason, wrong option",misconception,other,False,False,4.2,gemini-3.5-flash-lite
+t29,sql5,A,Ali comes first alphabetically.,right_answer_wrong_reason,other,"right answer, wrong reason",right_answer_wrong_reason,other,True,True,1.2,gemini-3.5-flash-lite
+t30,sql5,D,"LIMIT 1 takes the first row of the table, which is Chen.",misconception,sql5_m1,listed misconception,misconception,sql5_m1,True,True,0.8,gemini-3.5-flash-lite
+t31,sql5,C,"It sorts by the biggest single order, which is Dev's 150.",misconception,sql5_m2,listed misconception,misconception,sql5_m2,True,True,1.1,gemini-3.5-flash-lite

@@ -1,0 +1,281 @@
+[
+  {
+    "id": "t01",
+    "question_id": "sql1",
+    "option": "B",
+    "reason": "WHERE runs before the rows are grouped, so it can't count anything. HAVING filters the groups after GROUP BY has made them.",
+    "expected_box": "understood",
+    "expected_misconception": "none",
+    "tests": "sound reasoning"
+  },
+  {
+    "id": "t02",
+    "question_id": "sql1",
+    "option": "B",
+    "reason": "HAVING and WHERE are interchangeable, I just picked the one that has GROUP BY in it.",
+    "expected_box": "right_answer_wrong_reason",
+    "expected_misconception": "sql1_m4",
+    "tests": "right answer, listed misconception"
+  },
+  {
+    "id": "t03",
+    "question_id": "sql1",
+    "option": "A",
+    "reason": "WHERE COUNT(*) > 2 keeps only the customers who have more than two orders.",
+    "expected_box": "misconception",
+    "expected_misconception": "sql1_m1",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t04",
+    "question_id": "sql1",
+    "option": "D",
+    "reason": "HAVING groups the customers together and keeps the ones with more than 2 orders.",
+    "expected_box": "misconception",
+    "expected_misconception": "sql1_m2",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t05",
+    "question_id": "py1",
+    "option": "B",
+    "reason": "b and a point to the same list object, so appending through b also changes what a shows.",
+    "expected_box": "understood",
+    "expected_misconception": "none",
+    "tests": "sound reasoning"
+  },
+  {
+    "id": "t06",
+    "question_id": "py1",
+    "option": "A",
+    "reason": "b is a copy of a, so adding 4 to b leaves a as [1, 2, 3].",
+    "expected_box": "misconception",
+    "expected_misconception": "py1_m1",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t07",
+    "question_id": "py1",
+    "option": "B",
+    "reason": "append adds 4 to the end of the list.",
+    "expected_box": "right_answer_wrong_reason",
+    "expected_misconception": "other",
+    "tests": "right answer, incomplete reason"
+  },
+  {
+    "id": "t08",
+    "question_id": "py1",
+    "option": "D",
+    "reason": "append returns a new list that just contains 4.",
+    "expected_box": "misconception",
+    "expected_misconception": "py1_m2",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t09",
+    "question_id": "py2",
+    "option": "B",
+    "reason": "range stops before the end value, so 5 is never printed.",
+    "expected_box": "understood",
+    "expected_misconception": "none",
+    "tests": "sound reasoning"
+  },
+  {
+    "id": "t10",
+    "question_id": "py2",
+    "option": "A",
+    "reason": "range(1, 5) counts from 1 up to and including 5.",
+    "expected_box": "misconception",
+    "expected_misconception": "py2_m1",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t11",
+    "question_id": "py2",
+    "option": "C",
+    "reason": "range always starts counting from 0.",
+    "expected_box": "misconception",
+    "expected_misconception": "py2_m2",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t12",
+    "question_id": "py3",
+    "option": "D",
+    "reason": "// is floor division so 7 // 2 is 3, and / always gives a float so 7 / 2 is 3.5.",
+    "expected_box": "slip",
+    "expected_misconception": "none",
+    "tests": "slip: sound reason, wrong option"
+  },
+  {
+    "id": "t13",
+    "question_id": "py4",
+    "option": "B",
+    "reason": "add prints 5 but never returns anything, so result is None and None is printed next.",
+    "expected_box": "understood",
+    "expected_misconception": "none",
+    "tests": "sound reasoning"
+  },
+  {
+    "id": "t14",
+    "question_id": "py4",
+    "option": "A",
+    "reason": "print gives the value back to the caller, so result is 5.",
+    "expected_box": "misconception",
+    "expected_misconception": "py4_m1",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t15",
+    "question_id": "py4",
+    "option": "D",
+    "reason": "A function needs a return statement, otherwise assigning its result is an error.",
+    "expected_box": "misconception",
+    "expected_misconception": "py4_m2",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t16",
+    "question_id": "py5",
+    "option": "B",
+    "reason": "The x inside change() is a separate local variable, so the global x stays 10.",
+    "expected_box": "understood",
+    "expected_misconception": "none",
+    "tests": "sound reasoning"
+  },
+  {
+    "id": "t17",
+    "question_id": "py5",
+    "option": "A",
+    "reason": "The function sets x to 5, so print shows 5.",
+    "expected_box": "misconception",
+    "expected_misconception": "py5_m1",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t18",
+    "question_id": "db1",
+    "option": "C",
+    "reason": "A student takes many courses and a course has many students, so only the pair of IDs is unique for each row.",
+    "expected_box": "understood",
+    "expected_misconception": "none",
+    "tests": "sound reasoning"
+  },
+  {
+    "id": "t19",
+    "question_id": "db1",
+    "option": "A",
+    "reason": "StudentID is the ID column, so it's the primary key.",
+    "expected_box": "misconception",
+    "expected_misconception": "db1_m2",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t20",
+    "question_id": "db1",
+    "option": "C",
+    "reason": "Primary keys should always be made of two columns.",
+    "expected_box": "right_answer_wrong_reason",
+    "expected_misconception": "db1_m4",
+    "tests": "right answer, listed misconception (db1_m4 added after v1 evaluation)"
+  },
+  {
+    "id": "t21",
+    "question_id": "db2",
+    "option": "B",
+    "reason": "One customer can place many orders, so CustomerID repeats in Orders, and it points to the Customers table.",
+    "expected_box": "understood",
+    "expected_misconception": "none",
+    "tests": "sound reasoning"
+  },
+  {
+    "id": "t22",
+    "question_id": "db2",
+    "option": "A",
+    "reason": "Foreign keys have to be unique, just like primary keys.",
+    "expected_box": "misconception",
+    "expected_misconception": "db2_m1",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t23",
+    "question_id": "sql2",
+    "option": "B",
+    "reason": "I guessed.",
+    "expected_box": "right_answer_wrong_reason",
+    "expected_misconception": "other",
+    "tests": "right answer, no reasoning"
+  },
+  {
+    "id": "t24",
+    "question_id": "sql2",
+    "option": "A",
+    "reason": "COUNT(phone) counts every row, including Ben's.",
+    "expected_box": "misconception",
+    "expected_misconception": "sql2_m1",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t25",
+    "question_id": "sql3",
+    "option": "B",
+    "reason": "Eva has no matching order, and an INNER JOIN only keeps rows that match in both tables.",
+    "expected_box": "understood",
+    "expected_misconception": "none",
+    "tests": "sound reasoning"
+  },
+  {
+    "id": "t26",
+    "question_id": "sql3",
+    "option": "A",
+    "reason": "An INNER JOIN keeps every customer, so Eva shows up with a NULL order_id.",
+    "expected_box": "misconception",
+    "expected_misconception": "sql3_m1",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t27",
+    "question_id": "sql4",
+    "option": "A",
+    "reason": "GROUP BY just sorts the rows by customer, so all 7 rows are still there.",
+    "expected_box": "misconception",
+    "expected_misconception": "sql4_m1",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t28",
+    "question_id": "sql4",
+    "option": "A",
+    "reason": "GROUP BY makes one row per customer, and there are 4 different customers.",
+    "expected_box": "slip",
+    "expected_misconception": "none",
+    "tests": "slip: sound reason, wrong option"
+  },
+  {
+    "id": "t29",
+    "question_id": "sql5",
+    "option": "A",
+    "reason": "Ali comes first alphabetically.",
+    "expected_box": "right_answer_wrong_reason",
+    "expected_misconception": "other",
+    "tests": "right answer, wrong reason"
+  },
+  {
+    "id": "t30",
+    "question_id": "sql5",
+    "option": "D",
+    "reason": "LIMIT 1 takes the first row of the table, which is Chen.",
+    "expected_box": "misconception",
+    "expected_misconception": "sql5_m1",
+    "tests": "listed misconception"
+  },
+  {
+    "id": "t31",
+    "question_id": "sql5",
+    "option": "C",
+    "reason": "It sorts by the biggest single order, which is Dev's 150.",
+    "expected_box": "misconception",
+    "expected_misconception": "sql5_m2",
+    "tests": "listed misconception"
+  }
+]
